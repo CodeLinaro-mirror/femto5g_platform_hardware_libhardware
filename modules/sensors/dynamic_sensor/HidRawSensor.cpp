@@ -19,7 +19,6 @@
 #include <android-base/properties.h>
 #include <utils/Errors.h>
 #include <utils/Unicode.h>
-#include <com_android_libhardware_dynamic_sensors_flags.h>
 #include "HidLog.h"
 
 #include <HidUtils.h>
@@ -34,8 +33,6 @@ namespace android {
 namespace SensorHalExt {
 
 using ::android::base::GetProperty;
-
-namespace dynamic_sensors_flags = com::android::libhardware::dynamic::sensors::flags;
 
 namespace {
 const std::string CUSTOM_TYPE_PREFIX("com.google.hardware.sensor.hid_dynamic.");
@@ -646,33 +643,28 @@ void HidRawSensor::detectSensorFromDescription(const std::string &description) {
 
 bool HidRawSensor::detectAndroidHeadTrackerSensor(
         const std::string &description) {
-    bool leAudioFlagEnabled = dynamic_sensors_flags::dynamic_sensors_le_audio();
     LOG_I << "detectAndroidHeadTrackerSensor: " << description << LOG_ENDL;
     if (!description.starts_with("#AndroidHeadTracker#1.")
-        && (!leAudioFlagEnabled || !description.starts_with("#AndroidHeadTracker#2."))) {
+        && !description.starts_with("#AndroidHeadTracker#2.")) {
         return false;
     }
 
     // #AndroidHeadTracker#<major version>.<minor version>#<capability>
     // We encode the major, minor, and capabilities in the following format:
     // 0xMMmmcccc (Major, minor, capability bits)
-    if (leAudioFlagEnabled) {
-        uint32_t majorVersion = 0, minorVersion = 0, capability = 0;
-        mFeatureInfo.version = 0;
-        int ret = sscanf(description.c_str(), "#AndroidHeadTracker#%d.%d#%d",
-                        &majorVersion, &minorVersion, &capability);
-        if (ret > 0) {
-            mRequiresLeTransport = (majorVersion == kLeAudioCapabilitiesMajorVersion);
-            mFeatureInfo.version = (majorVersion & 0xFF) << 24;
-        }
-        if (ret > 1) {
-            mFeatureInfo.version |= (minorVersion & 0xFF) << 16;
-        }
-        if (ret > 2) {
-            mFeatureInfo.version |= (capability & 0xFFFF);
-        }
-    } else {
-        mFeatureInfo.version = 1;
+    uint32_t majorVersion = 0, minorVersion = 0, capability = 0;
+    mFeatureInfo.version = 0;
+    int ret = sscanf(description.c_str(), "#AndroidHeadTracker#%d.%d#%d",
+                    &majorVersion, &minorVersion, &capability);
+    if (ret > 0) {
+        mRequiresLeTransport = (majorVersion == kLeAudioCapabilitiesMajorVersion);
+        mFeatureInfo.version = (majorVersion & 0xFF) << 24;
+    }
+    if (ret > 1) {
+        mFeatureInfo.version |= (minorVersion & 0xFF) << 16;
+    }
+    if (ret > 2) {
+        mFeatureInfo.version |= (capability & 0xFFFF);
     }
 
     mFeatureInfo.type = SENSOR_TYPE_HEAD_TRACKER;
