@@ -20,7 +20,6 @@
 #include <convertV2_1.h>
 #include <hardware/sensors-base.h>
 #include <log/log.h>
-#include <com_android_libhardware_dynamic_sensors_flags.h>
 
 #include <chrono>
 #include <thread>
@@ -33,7 +32,6 @@ using ::android::hardware::sensors::V2_1::SensorType;
 template<class T> using Return = ::android::hardware::Return<T>;
 using ::android::hardware::Void;
 
-namespace dynamic_sensors_flags = com::android::libhardware::dynamic::sensors::flags;
 
 namespace android {
 namespace SensorHalExt {
@@ -168,8 +166,6 @@ int DynamicSensorsSubHal::submitEvent(SP(BaseSensorObject) sensor,
     std::vector<Event> events;
     Event hal_event;
     bool wakeup;
-    bool disconnectDynamicSensorFlag =
-        dynamic_sensors_flags::dynamic_sensors_hal_disconnect_dynamic_sensor();
 
     if (e.type == SENSOR_TYPE_DYNAMIC_SENSOR_META) {
         const dynamic_sensor_meta_event_t* sensor_meta;
@@ -178,7 +174,7 @@ int DynamicSensorsSubHal::submitEvent(SP(BaseSensorObject) sensor,
                 &(e.dynamic_sensor_meta));
         if (sensor_meta->connected != 0) {
             onSensorConnected(sensor_meta->handle, sensor_meta->sensor);
-        } else if (disconnectDynamicSensorFlag) {
+        } else {
             onSensorDisconnected(sensor_meta->handle);
         }
         // The sensor framework must be notified of the connected sensor
@@ -193,9 +189,7 @@ int DynamicSensorsSubHal::submitEvent(SP(BaseSensorObject) sensor,
         // possible the event handling can be done before the callback is
         // run. Thus, a delay is added after sending notification of the
         // connected sensor.
-        if (disconnectDynamicSensorFlag || sensor_meta->connected != 0) {
-            std::this_thread::sleep_for(std::chrono::milliseconds(1000));
-        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     }
 
     convertFromSensorEvent(e, &hal_event);
