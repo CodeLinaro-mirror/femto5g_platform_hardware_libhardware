@@ -1242,44 +1242,44 @@ bool HidRawSensor::getSensorEventData(const std::vector<uint8_t> &message,
 
 std::string HidRawSensor::dump() const {
     std::ostringstream ss;
-    ss << "Feature Values " << LOG_ENDL
-          << "  name: " << mFeatureInfo.name << LOG_ENDL
-          << "  version: 0x" << std::setfill('0') << std::setw(8) << std::hex << mFeatureInfo.version << LOG_ENDL
-          << "  vendor: " << mFeatureInfo.vendor << LOG_ENDL
-          << "  permission: " << mFeatureInfo.permission << LOG_ENDL
-          << "  typeString: " << mFeatureInfo.typeString << LOG_ENDL
-          << "  type: " << mFeatureInfo.type << LOG_ENDL
-          << "  maxRange: " << mFeatureInfo.maxRange << LOG_ENDL
-          << "  resolution: " << mFeatureInfo.resolution << LOG_ENDL
-          << "  power: " << mFeatureInfo.power << LOG_ENDL
-          << "  minDelay: " << mFeatureInfo.minDelay << LOG_ENDL
-          << "  maxDelay: " << mFeatureInfo.maxDelay << LOG_ENDL
-          << "  fifoSize: " << mFeatureInfo.fifoSize << LOG_ENDL
-          << "  fifoMaxSize: " << mFeatureInfo.fifoMaxSize << LOG_ENDL
-          << "  reportModeFlag: " << mFeatureInfo.reportModeFlag << LOG_ENDL
-          << "  isWakeUp: " << (mFeatureInfo.isWakeUp ? "true" : "false") << LOG_ENDL;
+    ss << " Feature Values \n"
+          << "  name: " << mFeatureInfo.name << '\n'
+          << "  version: 0x" << std::setfill('0') << std::setw(8) << std::hex << mFeatureInfo.version << '\n'
+          << "  vendor: " << mFeatureInfo.vendor << '\n'
+          << "  permission: " << mFeatureInfo.permission << '\n'
+          << "  typeString: " << mFeatureInfo.typeString << '\n'
+          << "  type: " << mFeatureInfo.type << '\n'
+          << "  maxRange: " << mFeatureInfo.maxRange << '\n'
+          << "  resolution: " << mFeatureInfo.resolution << '\n'
+          << "  power: " << mFeatureInfo.power << '\n'
+          << "  minDelay: " << mFeatureInfo.minDelay << '\n'
+          << "  maxDelay: " << mFeatureInfo.maxDelay << '\n'
+          << "  fifoSize: " << mFeatureInfo.fifoSize << '\n'
+          << "  fifoMaxSize: " << mFeatureInfo.fifoMaxSize << '\n'
+          << "  reportModeFlag: " << mFeatureInfo.reportModeFlag << '\n'
+          << "  isWakeUp: " << (mFeatureInfo.isWakeUp ? "true" : "false") << '\n';
 
     ss << "  uniqueId: " << std::hex << std::setfill('0');
     for (auto d : mFeatureInfo.uniqueId) {
           ss << std::setw(2) << static_cast<int>(d) << " ";
     }
-    ss << std::dec << std::setfill(' ') << LOG_ENDL;
+    ss << std::dec << std::setfill(' ') << '\n';
 
     ss << "  uuid: " << std::hex << std::setfill('0');
     for (auto d : mFeatureInfo.uuid) {
           ss << std::setw(2) << static_cast<int>(d) << " ";
     }
-    ss << std::dec << std::setfill(' ') << LOG_ENDL;
+    ss << std::dec << std::setfill(' ') << '\n';
 
-    ss << "Input report id: " << mInputReportId << LOG_ENDL;
+    ss << " Input report id: " << mInputReportId << '\n';
     for (const auto &t : mTranslateTable) {
         ss << "  type, index: " << t.type << ", " << t.index
               << "; min,max: " << t.minValue << ", " << t.maxValue
               << "; byte-offset,size: " << t.byteOffset << ", " << t.byteSize
-              << "; scaling,bias: " << t.a << ", " << t.b << LOG_ENDL;
+              << "; scaling,bias: " << t.a << ", " << t.b << '\n';
     }
 
-    ss << "Control features: " << LOG_ENDL;
+    ss << " Control features: \n";
     ss << "  Power state ";
     if (mPowerStateId >= 0) {
         ss << "found, id: " << mPowerStateId
@@ -1287,9 +1287,9 @@ std::string HidRawSensor::dump() const {
               << " bit size: " << mPowerStateBitSize
               << " power off index: " << mPowerStateOffIndex
               << " power on index: " << mPowerStateOnIndex
-              << LOG_ENDL;
+              << '\n';
     } else {
-        ss << "not found" << LOG_ENDL;
+        ss << "not found\n";
     }
 
     ss << "  Reporting state ";
@@ -1299,18 +1299,18 @@ std::string HidRawSensor::dump() const {
               << " bit size: " << mReportingStateBitSize
               << " disable index: " << mReportingStateDisableIndex
               << " enable index: " << mReportingStateEnableIndex
-              << LOG_ENDL;
+              << '\n';
     } else {
-        ss << "not found" << LOG_ENDL;
+        ss << "not found\n";
     }
 
     ss << "  Report interval ";
     if (mReportIntervalId >= 0) {
         ss << "found, id: " << mReportIntervalId
               << " bit offset: " << mReportIntervalBitOffset
-              << " bit size: " << mReportIntervalBitSize << LOG_ENDL;
+              << " bit size: " << mReportIntervalBitSize << '\n';
     } else {
-        ss << "not found" << LOG_ENDL;
+        ss << "not found\n";
     }
     return ss.str();
 }
