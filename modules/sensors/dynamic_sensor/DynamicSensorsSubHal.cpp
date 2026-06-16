@@ -21,8 +21,10 @@
 #include <hardware/sensors-base.h>
 #include <log/log.h>
 
+#include <android-base/file.h>
 #include <chrono>
 #include <thread>
+#include <unistd.h>
 
 using ::android::hardware::sensors::V1_0::Result;
 using ::android::hardware::sensors::V2_0::implementation::ScopedWakelock;
@@ -145,8 +147,20 @@ Return<Result> DynamicSensorsSubHal::injectSensorData_2_1(
 }
 
 Return<void> DynamicSensorsSubHal::debug(
-        const hidl_handle& handle __unused,
+        const hidl_handle& handle,
         const hidl_vec<hidl_string>& args __unused) {
+    if (handle.getNativeHandle() == nullptr || handle->numFds < 1) {
+        ALOGE("DynamicSensorsSubHal::debug: missing fd for writing");
+        return Void();
+    }
+    int fd = handle->data[0];
+    if (fd < 0) {
+        ALOGE("DynamicSensorsSubHal::debug: invalid fd");
+        return Void();
+    }
+    android::base::WriteStringToFd("-- Start of DynamicSensorsSubHal dump --\n", fd);
+    android::base::WriteStringToFd(mDynamicSensorManager->dump(), fd);
+    android::base::WriteStringToFd("-- End of DynamicSensorsSubHal dump --\n", fd);
     return Void();
 }
 
