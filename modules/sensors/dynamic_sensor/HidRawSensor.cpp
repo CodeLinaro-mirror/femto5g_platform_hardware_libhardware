@@ -27,6 +27,7 @@
 #include <cfloat>
 #include <codecvt>
 #include <iomanip>
+#include <locale>
 #include <sstream>
 
 namespace android {
