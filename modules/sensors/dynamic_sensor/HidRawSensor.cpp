@@ -326,7 +326,7 @@ bool HidRawSensor::processTriAxisUsage(const std::vector<HidParser::ReportPacket
         LOG_E << "All 3 axis should have same min and max value and min must < max" << LOG_ENDL;
         return false;
     }
-    if (reportX.a != reportY.a || reportY.a != reportY.a) {
+    if (reportX.a != reportY.a || reportY.a != reportZ.a) {
         LOG_E << "All 3 axis should have same resolution" << LOG_ENDL;
         return false;
     }
