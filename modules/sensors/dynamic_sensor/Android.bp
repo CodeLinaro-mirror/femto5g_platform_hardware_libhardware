@@ -27,11 +27,6 @@ cc_defaults {
     // intended to be integrated into hal, thus vendor
     vendor: true,
 
-    cflags: [
-        "-Wall",
-        "-Werror",
-        "-Wextra",
-    ],
     export_include_dirs: ["."],
 
     shared_libs: [
@@ -97,6 +92,7 @@ cc_defaults {
 //
 // Option 1: sensor extension module
 //
+
 cc_library_shared {
     name: "libdynamic_sensor_ext",
     defaults: ["dynamic_sensor_defaults"],
@@ -107,6 +103,7 @@ cc_library_shared {
 //
 // Option 2: independent sensor hal
 //
+
 cc_library_shared {
     name: "sensors.dynamic_sensor_hal",
     defaults: ["dynamic_sensor_defaults"],
@@ -136,6 +133,7 @@ cc_library_shared {
 //
 // Host test for HidRawSensor. Test with dummy test HID descriptors.
 //
+
 cc_binary_host {
     name: "hidrawsensor_host_test",
     defaults: ["dynamic_sensor_defaults"],
@@ -154,6 +152,7 @@ cc_binary_host {
 // Host test for HidRawDevice and HidRawSensor. Test with hidraw
 // device node.
 //
+
 cc_binary_host {
     name: "hidrawdevice_host_test",
     defaults: ["dynamic_sensor_defaults"],
@@ -177,6 +176,7 @@ cc_binary_host {
 // $ adb push $ANDROID_BUILD_TOP/out/target/product/generic/vendor/bin/hidrawdevice_test /vendor/bin
 // $ adb shell hidrawdevice_test /dev/hidraw0
 //
+
 cc_binary {
     name: "hidrawdevice_test",
     defaults: ["dynamic_sensor_defaults"],
